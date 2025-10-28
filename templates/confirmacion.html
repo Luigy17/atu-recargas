@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recarga Exitosa - ATU</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div>
+                    <h1>🚌 ATU</h1>
+                    <div class="logo-subtitle">Autoridad de Transporte Urbano</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="fade-in">
+            <div class="confirmation-box">
+                <div class="success-icon">✓</div>
+                <h2 style="color: #4caf50; margin-bottom: 10px;">¡Recarga Exitosa!</h2>
+                <p style="font-size: 16px; color: #666;">Tu recarga ha sido procesada correctamente</p>
+
+                {% if transaccion %}
+                <div class="confirmation-details">
+                    <h3 style="color: #c8102e; margin-bottom: 20px; text-align: center;">Detalles de la Transacción</h3>
+                    
+                    <div class="detail-row">
+                        <span class="detail-label">N° de Transacción:</span>
+                        <span class="detail-value">#{{ transaccion.id }}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">N° de Tarjeta ATU:</span>
+                        <span class="detail-value">**** **** **** {{ transaccion.numero_tarjeta[-4:] }}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Monto Recargado:</span>
+                        <span class="detail-value" style="color: #4caf50; font-weight: bold; font-size: 18px;">S/ {{ transaccion.monto }}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Método de Pago:</span>
+                        <span class="detail-value" style="text-transform: capitalize;">{{ transaccion.metodo_pago }}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Fecha y Hora:</span>
+                        <span class="detail-value">{{ transaccion.fecha }}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Estado:</span>
+                        <span class="detail-value" style="color: #4caf50; font-weight: bold;">{{ transaccion.estado.upper() }}</span>
+                    </div>
+                </div>
+
+                <div style="background-color: #e3f2fd; border-radius: 8px; padding: 20px; margin: 25px 0; text-align: left;">
+                    <h4 style="color: #1976d2; margin-bottom: 10px;">📋 Importante:</h4>
+                    <ul style="margin-left: 20px; line-height: 2; color: #555;">
+                        <li>Tu saldo estará disponible en aproximadamente 5 minutos</li>
+                        <li>Recibirás un comprobante en tu correo electrónico</li>
+                        <li>Guarda este número de transacción para futuras consultas</li>
+                        <li>Puedes verificar tu saldo en cualquier punto de recarga ATU</li>
+                    </ul>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 30px;">
+                    <a href="/recargas" class="btn btn-primary">
+                        Nueva Recarga
+                    </a>
+                    <a href="/" class="btn btn-secondary">
+                        Ir al Inicio
+                    </a>
+                </div>
+
+                <button onclick="window.print()" class="btn btn-secondary btn-block" style="margin-top: 15px;">
+                    🖨️ Imprimir Comprobante
+                </button>
+
+                {% else %}
+                <div style="background-color: #ffebee; border-radius: 8px; padding: 20px; margin: 25px 0;">
+                    <p style="color: #c62828;">No se encontraron detalles de la transacción.</p>
+                </div>
+                <a href="/" class="btn btn-primary btn-block">Volver al Inicio</a>
+                {% endif %}
+            </div>
+
+            <div style="margin-top: 30px; text-align: center; color: #666; font-size: 13px;">
+                <p>💡 ¿Necesitas ayuda? Contáctanos al 0800-11-111 o escríbenos a soporte@atu.gob.pe</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 ATU - Autoridad de Transporte Urbano para Lima y Callao</p>
+            <p>Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <style>
+        @media print {
+            .header, .footer, .btn {
+                display: none;
+            }
+            body {
+                background-color: white;
+            }
+            .confirmation-box {
+                box-shadow: none;
+            }
+        }
+    </style>
+</body>
+</html>

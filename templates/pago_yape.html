@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagar con Yape - Págalo.pe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        .payment-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #f0f0f0;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-close:hover {
+            background: #e0e0e0;
+        }
+        .pagalo-logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .pagalo-logo-text {
+            font-size: 36px;
+            font-weight: bold;
+            color: #c62828;
+        }
+        .yape-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .yape-header h3 {
+            font-size: 18px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .yape-instructions {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+        .yape-instructions p {
+            font-size: 13px;
+            color: #555;
+            margin: 8px 0;
+        }
+        .yape-button {
+            background-color: #722C8F;
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 4px;
+            width: 100%;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .yape-button:hover {
+            background-color: #5d1b6d;
+        }
+        .yape-button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        .yape-logo-footer {
+            text-align: center;
+            margin-top: 25px;
+        }
+        .yape-logo-footer img {
+            height: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-modal">
+        <button class="modal-close" onclick="window.location.href='/recargas'">✕</button>
+        
+        <!-- <div class="pagalo-logo">
+            <img src="{{ url_for('static', filename='images/logo-pagalo.jpg') }}" alt="Págalo.pe" style="height: 40px; width: auto;">
+        </div> -->
+
+        <div class="yape-header">
+            <h3>Ingresa tu celular Yape</h3>
+        </div>
+
+        <form id="pagoYapeForm">
+            <div class="form-group">
+                <label for="celular">Número de Celular *</label>
+                <div style="position: relative;">
+                    <input 
+                        type="text" 
+                        id="celular" 
+                        name="celular" 
+                        placeholder="999 999 999" 
+                        required
+                        maxlength="11"
+                        style="padding-right: 45px;"
+                    >
+                    <span style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-size: 20px;">📱</span>
+                </div>
+                <small style="display: block; margin-top: 8px; color: #666;">Ingresa tu número de celular asociado a Yape</small>
+            </div>
+
+            <div class="form-group" id="codigoGroup" style="display: none;">
+                <label for="codigoYape">Ingresa el código de aprobación *</label>
+                <div style="position: relative;">
+                    <input 
+                        type="text" 
+                        id="codigoYape" 
+                        name="codigoYape" 
+                        placeholder="123456" 
+                        maxlength="6"
+                        style="padding-right: 45px;"
+                    >
+                    <span style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-size: 20px;">🔐</span>
+                </div>
+                <small style="display: block; margin-top: 8px; color: #666;">Encuéntralo en tu Yape, opción "Aprobar compras"</small>
+            </div>
+
+            <div class="yape-instructions">
+                <p style="font-weight: 600; margin-bottom: 10px;">📲 Instrucciones:</p>
+                <ol style="margin-left: 20px; line-height: 2; font-size: 13px; color: #555;">
+                    <li>Abre tu app de Yape</li>
+                    <li>Espera la notificación de aprobación</li>
+                    <li>Ingresa el código que recibas aquí</li>
+                    <li>Confirma el pago</li>
+                </ol>
+            </div>
+
+            <button type="button" id="solicitarCodigo" class="yape-button">
+                📱 Solicitar Código de Aprobación
+            </button>
+
+            <button type="submit" id="confirmarPago" class="yape-button" style="display: none;">
+                Yapear S/ {{ monto }}
+            </button>
+        </form>
+
+        <div id="loadingSpinner" class="hidden">
+            <div class="spinner"></div>
+            <p style="text-align: center; margin-top: 10px;">Procesando pago...</p>
+        </div>
+
+        <div id="codigoSolicitado" class="hidden" style="background-color: #e8f5e9; border-radius: 8px; padding: 15px; margin-top: 20px; text-align: center; color: #2e7d32;">
+            <strong>✓ Código enviado a tu celular</strong>
+            <p style="margin-top: 5px; font-size: 14px;">Revisa tu app de Yape e ingresa el código</p>
+        </div>
+
+        <div class="yape-logo-footer">
+            <img src="{{ url_for('static', filename='images/logo-yape.jpg') }}" alt="Yape" style="height: 45px;">
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/pago_yape.js') }}"></script>
+</body>
+</html>

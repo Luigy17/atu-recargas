@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagar con Tarjeta - Págalo.pe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            background-color: #f4f4f4;
+        }
+        .payment-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #f0f0f0;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-close:hover {
+            background: #e0e0e0;
+        }
+        .pagalo-logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .pagalo-logo-text {
+            font-size: 36px;
+            font-weight: bold;
+            color: #c62828;
+        }
+        .payment-info {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .payment-info-label {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .payment-reminder {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .payment-reminder p {
+            font-size: 13px;
+            color: #555;
+            margin: 5px 0;
+        }
+        .pci-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .card-logos {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .card-logos img {
+            height: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 999;"></div>
+    
+    <div class="payment-modal">
+        <button class="modal-close" onclick="window.location.href='/recargas'">✕</button>
+        
+        <div class="pagalo-logo">
+            <img src="{{ url_for('static', filename='images/logo-pagalo.jpg') }}" alt="Págalo.pe" style="height: 40px; width: auto;">
+        </div>
+
+        <div class="payment-reminder">
+            <p><strong>Recuerda</strong> activar las <strong>compras por internet</strong> con tu banco</p>
+        </div>
+
+        <form id="pagoTarjetaForm">
+            <div class="form-group">
+                <label for="numeroTarjetaPago">Número de Tarjeta *</label>
+                <div style="position: relative;">
+                    <input 
+                        type="text" 
+                        id="numeroTarjetaPago" 
+                        name="numeroTarjetaPago" 
+                        placeholder="0000 0000 0000 0000" 
+                        required
+                        maxlength="19"
+                        style="padding-right: 45px;"
+                    >
+                    <span style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-size: 20px;">💳</span>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="form-group">
+                    <label for="fechaExpiracion">MM/AA *</label>
+                    <input 
+                        type="text" 
+                        id="fechaExpiracion" 
+                        name="fechaExpiracion" 
+                        placeholder="12/25" 
+                        required
+                        maxlength="5"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="cvv">CVV *</label>
+                    <div style="position: relative;">
+                        <input 
+                            type="text" 
+                            id="cvv" 
+                            name="cvv" 
+                            placeholder="123" 
+                            required
+                            maxlength="4"
+                        >
+                        <span style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: help;" title="Código de seguridad de 3 o 4 dígitos en el reverso de tu tarjeta">❓</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="nombreTitular">Nombre *</label>
+                <div style="position: relative;">
+                    <input 
+                        type="text" 
+                        id="nombreTitular" 
+                        name="nombreTitular" 
+                        placeholder="Nombre del titular" 
+                        required
+                        style="text-transform: uppercase; padding-right: 45px;"
+                    >
+                    <span style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-size: 18px;">👤</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="apellidoTitular">Apellido *</label>
+                <div style="position: relative;">
+                    <input 
+                        type="text" 
+                        id="apellidoTitular" 
+                        name="apellidoTitular" 
+                        placeholder="Apellido del titular" 
+                        required
+                        style="text-transform: uppercase; padding-right: 45px;"
+                    >
+                    <span style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-size: 18px;">👤</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <div style="position: relative;">
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="correo@ejemplo.com" 
+                        required
+                        style="padding-right: 45px;"
+                    >
+                    <span style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-size: 18px;">✉️</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" required style="width: auto; margin-right: 8px;">
+                    <span style="font-size: 13px;">Recordar Tarjeta</span>
+                    <span style="font-size: 18px; margin-left: 5px; cursor: help;" title="Tu información será guardada de forma segura">ℹ️</span>
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" style="background-color: #c62828; font-size: 18px; padding: 16px; margin-top: 25px;">
+                Pagar S/ {{ monto }}
+            </button>
+        </form>
+
+        <div id="loadingSpinner" class="hidden">
+            <div class="spinner"></div>
+            <p style="text-align: center; margin-top: 10px;">Procesando pago...</p>
+        </div>
+
+        <div class="payment-info" style="margin-top: 25px; border-top: 1px solid #e0e0e0; border-bottom: none; padding-top: 20px; padding-bottom: 0;">
+            <p style="font-size: 12px; color: #666; margin-bottom: 10px;">Infórmate sobre el tratamiento de tus datos personales <a href="#" style="color: #0066cc; text-decoration: underline;">aquí</a></p>
+        </div>
+
+        <div class="pci-badge">
+            <div style="background-color: #4CAF50; padding: 8px 12px; border-radius: 4px; color: white; font-size: 11px; font-weight: bold;">PCI DSS Certified</div>
+            <img src="{{ url_for('static', filename='images/logo-visa.jpg') }}" alt="VISA" style="height: 30px;">
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/pago_tarjeta.js') }}"></script>
+</body>
+</html>

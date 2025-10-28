@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATU RECARGAS BN - Banco de la Nación</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            background-color: #f4f4f4;
+        }
+        .pagalo-header {
+            background-color: #b71c1c;
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .pagalo-header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .pagalo-logo-container {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        .pagalo-logo-img {
+            height: 35px;
+            width: auto;
+        }
+        .bn-logo-img {
+            height: 32px;
+            width: auto;
+        }
+        .divider {
+            border-left: 2px solid rgba(255,255,255,0.3);
+            height: 35px;
+        }
+        .header-nav {
+            display: flex;
+            gap: 30px;
+            color: white;
+            align-items: center;
+        }
+        .header-nav a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        .header-nav a:hover {
+            opacity: 0.8;
+        }
+        .user-circle {
+            background-color: white;
+            color: #b71c1c;
+            padding: 8px 14px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .progress-steps {
+            background-color: #8b0000;
+            padding: 20px 0;
+        }
+        .progress-steps-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-size: 14px;
+        }
+        .step-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .step.active .step-icon {
+            background-color: white;
+            color: #b71c1c;
+            font-weight: bold;
+        }
+        .step-divider {
+            color: rgba(255,255,255,0.4);
+            font-size: 20px;
+            padding: 0 10px;
+        }
+        .payment-section-title {
+            text-align: center;
+            margin: 50px 0 40px;
+        }
+        .payment-section-title h2 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .payment-section-subtitle {
+            font-size: 16px;
+            color: #666;
+            letter-spacing: 0.5px;
+        }
+        .payment-categories {
+            max-width: 1100px;
+            margin: 0 auto 50px;
+            background: white;
+            padding: 50px;
+        }
+        .category-section {
+            margin-bottom: 50px;
+        }
+        .category-title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        .payment-method-logo {
+            max-height: 55px;
+            max-width: 110px;
+            object-fit: contain;
+        }
+        .info-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid #0066cc;
+            padding: 25px;
+            margin: 40px 0;
+            border-radius: 4px;
+        }
+        .info-box h3 {
+            color: #0066cc;
+            margin-bottom: 12px;
+            font-size: 17px;
+            font-weight: 600;
+        }
+        .info-box p {
+            margin: 10px 0;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .efectivo-method {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 25px 30px;
+            background: white;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .efectivo-logo {
+            height: 50px;
+            width: auto;
+        }
+        .efectivo-text h4 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .efectivo-text p {
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="pagalo-header">
+        <div class="pagalo-header-content">
+            <div class="pagalo-logo-container">
+                <img src="{{ url_for('static', filename='images/logo-pagalo.jpg') }}" alt="Págalo.pe" class="pagalo-logo-img">
+                <div class="divider"></div>
+                <img src="{{ url_for('static', filename='images/logo-banco-nacion.jpg') }}" alt="Banco de la Nación" class="bn-logo-img">
+            </div>
+            <div class="header-nav">
+
+            <a href="#">
+                <img src="{{ url_for('static', filename='images/buscar.jpg') }}" alt="Buscar" style="width: 70px; height: 40px;">
+            
+            </a>
+            <a href="#">
+                <img src="{{ url_for('static', filename='images/mistickets.jpg') }}" alt="Mis Tickets" style="width: 70px; height: 40px;">
+            </a>
+            <a href="#">
+                <img src="{{ url_for('static', filename='images/carrito.jpg') }}" alt="Carrito" style="width: 70px; height: 40px;">
+            </a>
+
+                <span class="user-circle">LE</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="progress-steps">
+        <div class="progress-steps-content">
+            <div class="step">
+                <div class="step-icon">🔍</div>
+                <span>Buscar</span>
+            </div>
+            <span class="step-divider">━━━</span>
+            <div class="step">
+                <div class="step-icon">✏️</div>
+                <span>Completar</span>
+            </div>
+            <span class="step-divider">━━━</span>
+            <div class="step active">
+                <div class="step-icon">💳</div>
+                <span>Pagar</span>
+            </div>
+            <span class="step-divider">━━━</span>
+            <div class="step">
+                <div class="step-icon">📄</div>
+                <span>Constancia</span>
+            </div>
+        </div>
+    </div>
+
+    <main style="padding: 40px 30px;">
+        <div class="payment-section-title">
+            <h2>Método de pago</h2>
+            <p class="payment-section-subtitle">SELECCIONAR MEDIO A PAGAR</p>
+        </div>
+
+        <div class="payment-categories">
+            <form id="recargaForm">
+                <div class="form-group" style="max-width: 650px; margin: 0 auto 30px;">
+                    <label for="numeroTarjeta">Ingrese el numero de tarjeta a recargar*</label>
+                    <input 
+                        type="text" 
+                        id="numeroTarjeta" 
+                        name="numeroTarjeta" 
+                        placeholder="Ingresa los 16 dígitos de tu tarjeta" 
+                        required
+                        maxlength="16"
+                        pattern="[0-9]{16}"
+                    >
+                    <small>Ingresa el número de tu tarjeta de transporte ATU</small>
+                </div>
+
+                <div class="form-group" style="max-width: 650px; margin: 0 auto 60px;">
+                    <label for="monto">Monto a Recargar *</label>
+                    <select id="monto" name="monto" required>
+                        <option value="">Selecciona un monto</option>
+                        <option value="5">S/ 5.00</option>
+                        <option value="10">S/ 10.00</option>
+                        <option value="20">S/ 20.00</option>
+                        <option value="30">S/ 30.00</option>
+                        <option value="50">S/ 50.00</option>
+                        <option value="100">S/ 100.00</option>
+                    </select>
+                    <small>Selecciona el monto que deseas recargar</small>
+                </div>
+
+                <div class="category-section">
+                    <h3 class="category-title">Medios digitales</h3>
+                    <div class="payment-methods">
+                        <div class="payment-method" data-method="visa">
+                            <img src="{{ url_for('static', filename='images/logo-visa.jpg') }}" alt="VISA" class="payment-method-logo">
+                        </div>
+                        <div class="payment-method" data-method="mastercard">
+                            <img src="{{ url_for('static', filename='images/logo-mastercard.jpg') }}" alt="Mastercard" class="payment-method-logo">
+                        </div>
+                        <div class="payment-method" data-method="amex">
+                            <img src="{{ url_for('static', filename='images/logo-amex.jpg') }}" alt="AMEX" class="payment-method-logo">
+                        </div>
+                        <div class="payment-method" data-method="yape">
+                            <img src="{{ url_for('static', filename='images/logo-yape.jpg') }}" alt="Yape" class="payment-method-logo">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-section" style="margin-bottom: 0;">
+                    <h3 class="category-title">Efectivo / Presencial</h3>
+                    <div class="efectivo-method">
+                        <img src="{{ url_for('static', filename='images/logo-banco-nacion.jpg') }}" alt="Banco de la Nación" class="efectivo-logo">
+                        <div class="efectivo-text">
+                            <h4>Agente MultiRed</h4>
+                            <p>Banco de la Nación</p>
+                        </div>
+                    </div>
+                </div>
+
+                <input type="hidden" id="metodoPago" name="metodoPago" required>
+
+                <div class="info-box">
+                    <h3>ℹ️ Información</h3>
+                    <p><strong>¿Habrá algún cargo adicional?</strong></p>
+                    <p>No, solo se cargará a tu tarjeta el importe de la tasa o servicios que has seleccionado. No se aplicarán cargos adicionales por comisiones u otros gastos financieros.</p>
+                    <p style="margin-top: 15px;"><strong>¿Puedo pagar en efectivo?</strong></p>
+                    <p>Sí, de mostrarse la opción en efectivo, deberás seleccionar Agente Multired para descargar el ticket de pago. La constancia será enviada a tu correo registrado una vez realizado el pago.</p>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="max-width: 650px; margin: 40px auto 0; display: block; font-size: 18px; padding: 18px;">
+                    Continuar con el Pago
+                </button>
+            </form>
+
+            <div id="loadingSpinner" class="hidden">
+                <div class="spinner"></div>
+                <p style="text-align: center; margin-top: 15px; color: #666;">Procesando...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Págalo.pe - Banco de la Nación</p>
+            <p>Plataforma de pagos oficial</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/recargas.js') }}"></script>
+</body>
+</html>

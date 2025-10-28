@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trámites y Servicios - ATU</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-escudo">
+                    <img src="{{ url_for('static', filename='images/escudo-peru.png') }}" alt="Escudo del Perú" style="width: 48px; height: 48px;">
+                </div>
+                <span class="logo-text">gob.pe</span>
+            </div>
+            <div class="search-box">
+                <input type="text" placeholder="Buscar en ATU">
+                <button>🔍</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="breadcrumb-content">
+            <a href="/">Inicio</a>
+            <span>></span>
+            <a href="#">El Estado</a>
+            <span>></span>
+            <a href="#">MTC</a>
+            <span>></span>
+            <span>ATU</span>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <ul class="nav-menu">
+            <li><a href="/">Inicio</a></li>
+            <li><a href="#">Categorías</a></li>
+            <li><a href="/tramites" class="active">Trámites y servicios</a></li>
+            <li><a href="#">Normas y documentos</a></li>
+            <li><a href="#">Noticias y campañas</a></li>
+            <li><a href="#">Información Institucional</a></li>
+            <li><a href="#">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="fade-in">
+            <div class="content-section">
+                <div class="section-box">
+                    <h2>Enlaces directos</h2>
+                    <ul class="links-list">
+                        <li><a href="#">Denuncia actos de corrupción de funcionarios de esta entidad</a></li>
+                        <li><a href="#">Mesa de partes</a></li>
+                        <li><a href="#">Texto Único de Procedimientos Administrativos (TUPA)</a></li>
+                        <li><a href="#">Trabaja con nosotros</a></li>
+                        <li><a href="#">Seguimiento de trámites</a></li>
+                        <li><a href="#">Libro de reclamaciones</a></li>
+                        <li><a href="#">Acceso a la información pública</a></li>
+                        <li><a href="#">Régimen Excepcional de Otorgamiento de autorizaciones</a></li>
+                    </ul>
+                </div>
+
+                <div class="section-box">
+                    <h2>Contenido más visto</h2>
+                    <ul class="links-list">
+                        <li><a href="#">Conocer puntos de venta y recarga de tarjetas del Metropolitano y Corredores complementarios</a></li>
+                        <li><a href="/recargas" style="font-weight: 600; color: #c62828;">ATU RECARGAS BN
+                        </a></li>
+                        <li><a href="#">Acceder al Portal del Ciudadano de la ATU</a></li>
+                        <li><a href="#">Consultar registro de visitas de las entidades del Estado peruano</a></li>
+                        <li><a href="#">Registrar pago de multas ante la ATU</a></li>
+                        <li><a href="#">Consultar la autorización de circulación de unidades de transporte público en Lima y Callao</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 ATU - Autoridad de Transporte Urbano para Lima y Callao</p>
+            <p>Todos los derechos reservados</p>
+        </div>
+    </footer>
+</body>
+</html>
