@@ -14,10 +14,10 @@ body {
 
 /* Banner superior gob.pe */
 .top-banner {
-    background-color: #e8e8e8;
+    background-color: #e2f0fb;
     padding: 10px 0;
     border-bottom: 1px solid #d0d0d0;
-    font-size: 13px;
+    font-size: 20px;
     text-align: center;
     display: flex;
     justify-content: center;

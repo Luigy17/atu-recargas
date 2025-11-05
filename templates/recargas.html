@@ -187,7 +187,13 @@
     <div class="pagalo-header">
         <div class="pagalo-header-content">
             <div class="pagalo-logo-container">
-                <img src="{{ url_for('static', filename='images/logo-pagalo.jpg') }}" alt="Págalo.pe" class="pagalo-logo-img">
+                <!-- <img src="{{ url_for('static', filename='images/logo-pagalo.jpg') }}" alt="Págalo.pe" class="pagalo-logo-img"> -->
+                <style>
+                .pagalo-logo-img {
+                opacity: 0;
+                }
+                </style>
+
                 <div class="divider"></div>
                 <img src="{{ url_for('static', filename='images/logo-banco-nacion.jpg') }}" alt="Banco de la Nación" class="bn-logo-img">
             </div>
@@ -247,10 +253,10 @@
                         type="text" 
                         id="numeroTarjeta" 
                         name="numeroTarjeta" 
-                        placeholder="Ingresa los 16 dígitos de tu tarjeta" 
+                        placeholder="Ingresa los 9 dígitos de tu tarjeta" 
                         required
-                        maxlength="16"
-                        pattern="[0-9]{16}"
+                        maxlength="9"
+                        pattern="[0-9]{9}"
                     >
                     <small>Ingresa el número de tu tarjeta de transporte ATU</small>
                 </div>

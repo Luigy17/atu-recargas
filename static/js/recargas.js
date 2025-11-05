@@ -26,9 +26,9 @@ document.addEventListener('DOMContentLoaded', function() {
         // Solo permitir números
         this.value = this.value.replace(/\D/g, '');
         
-        // Limitar a 16 dígitos
-        if (this.value.length > 16) {
-            this.value = this.value.slice(0, 16);
+        // Limitar a 9 dígitos
+        if (this.value.length > 9) {
+            this.value = this.value.slice(0, 9);
         }
     });
 
@@ -44,8 +44,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Validar número de tarjeta
         const numeroTarjeta = numeroTarjetaInput.value;
-        if (numeroTarjeta.length !== 16) {
-            alert('El número de tarjeta debe tener 16 dígitos');
+        if (numeroTarjeta.length !== 9) {
+            alert('El número de tarjeta debe tener 9 dígitos');
             return;
         }
 
